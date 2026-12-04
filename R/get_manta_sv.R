@@ -26,6 +26,10 @@
 #' @param pass_filters If TRUE (default) only return SVs that are annotated with
 #' PASS in the FILTER column. Set to FALSE to keep all variants,
 #' regardless if they PASS the filters.
+#' @param blacklist If TRUE (default), drop calls matching GAMBLR.utils'
+#'   curated SV blacklist (likely germline SVs or artifacts that appear as
+#'   somatic calls in tumour-only genomes; see
+#'   [GAMBLR.utils::filter_sv_blacklist()]).
 #' @param verbose Set to FALSE to minimize the output to console.
 #' Default is TRUE. This parameter also dictates the verbose-ness of
 #' any helper function internally called inside the main function.
@@ -88,6 +92,7 @@ get_manta_sv = function(these_samples_metadata = NULL,
                         min_vaf = 0.1,
                         min_score = 40,
                         pass_filters = TRUE,
+                        blacklist = TRUE,
                         verbose = FALSE,
                         chromosome,
                         qstart,
@@ -162,6 +167,10 @@ get_manta_sv = function(these_samples_metadata = NULL,
 
   #attach genome_build
   manta_sv = create_genomic_data(manta_sv, projection)
+  #likely germline SVs / artifacts from tumour-only genomes
+  if(blacklist){
+    manta_sv = GAMBLR.utils::filter_sv_blacklist(manta_sv, projection, verbose = verbose)
+  }
   
   if(verbose){
     n_variants = nrow(manta_sv)
