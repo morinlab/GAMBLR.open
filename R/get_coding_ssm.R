@@ -31,6 +31,11 @@
 #' @param tool_name Optionally specify which tool to report variant from. The
 #'      default is slms-3, also supports "publication" to return the exact
 #'      variants as reported in the original papers.
+#' @param these_genes Optional gene symbols (Hugo_Symbol as in the MAF): only
+#'      their mutations are returned, filtered in the database query (see
+#'      [GAMBLR.data::get_ssm_from_db]), so other genes' rows never reach
+#'      memory. Matched exactly (no aliases). Default NULL: all genes. Same
+#'      argument as GAMBLR.results' get_coding_ssm.
 #' @param ... Any additional parameters.
 #'
 #' @return data frame
@@ -59,6 +64,7 @@ get_coding_ssm = function(
     min_read_support = 3,
     include_silent = TRUE,
     verbose = FALSE,
+    these_genes = NULL,
     ...
 ){
 
@@ -105,7 +111,8 @@ get_coding_ssm = function(
         tool_name = tool_name,
         coding_only = TRUE,
         include_silent = include_silent,
-        min_read_support = min_read_support
+        min_read_support = min_read_support,
+        these_genes = these_genes
     )
 
     mutated_samples = length(unique(muts$Tumor_Sample_Barcode))
