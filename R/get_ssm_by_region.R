@@ -18,7 +18,9 @@
 #' @param region Region formatted like chrX:1234-5678 instead of specifying chromosome, start and end separately.
 #' @param streamlined Return Start_Position and Tumor_Smaple_Barcode as the only two MAF columns. Default is FALSE.
 #' @param projection Obtain variants projected to this reference (one of grch37 or hg38).
-#' @param this_seq_type The seq_type you want back, default is genome.
+#' @param this_seq_type The seq_type you want back (one per call), default is genome. Samples of other seq_types in
+#' `these_samples_metadata` are dropped, with a message when the default was used, so genome and exome calls are
+#' combined only on purpose. GAMBLR.results' version instead takes the seq_types from `these_samples_metadata`.
 #' @param tool_name Optionally specify which tool to report variant from. The default is slms-3, also supports "publication" to return the exact variants as reported in the original papers.
 #' @param this_study Optionally specify first name of the author for the paper
 #'      from which the variants should be returned for. Matched against
@@ -76,7 +78,7 @@ get_ssm_by_region = function(these_sample_ids = NULL,
   # from whichever of these_samples_metadata / these_sample_ids was supplied,
   # then pull the sample_id vector.
   if(!is.null(these_samples_metadata)){
-    metadata = dplyr::filter(these_samples_metadata, seq_type %in% this_seq_type)
+    metadata = .keep_seq_type(these_samples_metadata, this_seq_type, defaulted = missing(this_seq_type))
   }else{
     metadata = get_gambl_metadata(seq_type_filter = this_seq_type)
     if(!is.null(these_sample_ids)){
