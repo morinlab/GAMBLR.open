@@ -56,6 +56,10 @@
 #'   \item{lymphgen_no_cnv}{LymphGen label using model without CNV}
 #'   \item{lymphgen_with_cnv}{LymphGen label using model with CNV}
 #'   \item{lymphgen_wright}{The LymphGen call for this sample from Wright et all (if applicable)}
+#'   \item{dlbclass}{DLBClass cluster (C1-C5) from GAMBL's DLBClass run (GAMBLR.predict) with copy number and structural variants: the top cluster for every tumour classified, with no low-confidence calls relabelled, so apply a cut-off on dlbclass_confidence where needed (the run's default is 0.7). NA for tumours without copy number, and for the Reddy cohort until its copy-number input is checked. Present in gambl_mutations.db builds made after 2026-12-09.}
+#'   \item{dlbclass_confidence}{DLBClass's confidence in dlbclass (the top cluster's probability, 0-1).}
+#'   \item{dlbclass_no_cnv}{DLBClass cluster (C1-C5) from the same run without copy number features, for every tumour classified (including those without copy number, and Reddy).}
+#'   \item{dlbclass_no_cnv_confidence}{DLBClass's confidence in dlbclass_no_cnv (0-1).}
 #'   \item{normal_sample_id}{Sample id for normal tissue used in the analysis}
 #'   \item{sex}{The biological sex of the patient (M, F or NA): one value per patient, from GAMBL's patient-level table.}
 #'   \item{time_point}{Timing of biopsy in increasing alphabetical order (A = diagnosis, B = first relapse etc)}
