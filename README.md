@@ -29,3 +29,7 @@ data for analysis of Mature B-cell neoplasms
 # Shiny dashboard
 
 For the code-free functionality of this package, please visit our Shiny Dashboard [here](https://shiny.research.sfu.ca/u/kdreval/GAMBL.shiny/).
+
+# Getting started
+
+See the [Get started guide](https://morinlab.github.io/GAMBLR.open/articles/GAMBLR-open.html) for dependencies, a quickstart, and developer installation instructions.
