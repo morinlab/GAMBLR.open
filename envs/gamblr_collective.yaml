@@ -42,10 +42,17 @@ dependencies:
   - r-dbi
   - r-dbplyr
   - r-dplyr
-  - r-ggplot2
   - r-rlang
   - r-rsqlite
   - r-tidyr
+  # Suggests, but included deliberately: piggyback is the only route to the
+  # bundled mutation database (download_gambl_mutations_db()), so a user
+  # without it cannot fetch their data; seqminer reads the tabix-indexed
+  # expression file; ggplot2 draws the colour overviews (and GAMBLR.viz
+  # needs it regardless).
+  - r-ggplot2
+  - r-piggyback
+  - r-seqminer
 
   # --- GAMBLR.helpers ---
   - r-config
@@ -56,30 +63,24 @@ dependencies:
   - r-tibble
 
   # --- GAMBLR.utils ---
-  - bioconductor-annotationdbi
+  - r-cowplot
   - r-data.table
-  - bioconductor-genomicdistributions
   - bioconductor-genomicranges
-  - r-ggpubr
   - r-ggrepel
   - r-glmnet
-  - bioconductor-org.hs.eg.db
   - bioconductor-rtracklayer
   - bioconductor-s4vectors
 
   # --- GAMBLR.viz ---
-  - bioconductor-bsgenome
   - r-circlize
   - bioconductor-complexheatmap
-  - r-cowplot
   - r-ggbeeswarm
   - r-ggcorrplot
-  - r-ggextra
   - r-ggseqlogo
+  - r-gridextra
   - bioconductor-iranges
   - r-purrr
   - r-rcolorbrewer
-  - bioconductor-rsamtools
   - r-wordcloud
   - r-wordcloud2
 

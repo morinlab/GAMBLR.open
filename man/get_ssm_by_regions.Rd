@@ -28,7 +28,11 @@ This parameter can also accept an additional column with region names that will 
 
 \item{maf_data}{Use an already loaded MAF object of class "genomic_data" or "maf_data".}
 
-\item{this_seq_type}{The this_seq_type you want back, default is genome. This will be ignored when \code{maf_data} is provided.}
+\item{this_seq_type}{The seq_type you want back (one per call), default is genome. Samples of other seq_types in
+\code{these_samples_metadata} are dropped, with a message when the default was used. This is deliberate: exomes cover
+non-coding sequence only partly, so genome and exome calls for a region are combined only on purpose (call once per
+seq_type and bind the results). Note that GAMBLR.results' \code{get_ssm_by_regions()} differs: it takes the seq_types from
+\code{these_samples_metadata} and returns genome and exome calls together. Ignored when \code{maf_data} is provided.}
 
 \item{streamlined}{If set to TRUE (default) only 3 columns will be kept in the returned data frame (start, sample_id and region_name).}
 

@@ -43,7 +43,9 @@ i.e the following parameters are ignored; \code{these_samples_metadata}, \code{t
 
 \item{projection}{Obtain variants projected to this reference (one of grch37 or hg38).}
 
-\item{this_seq_type}{The seq_type you want back, default is genome.}
+\item{this_seq_type}{The seq_type you want back (one per call), default is genome. Samples of other seq_types in
+\code{these_samples_metadata} are dropped, with a message when the default was used, so genome and exome calls are
+combined only on purpose. GAMBLR.results' version instead takes the seq_types from \code{these_samples_metadata}.}
 
 \item{tool_name}{Optionally specify which tool to report variant from. The default is slms-3, also supports "publication" to return the exact variants as reported in the original papers.}
 

@@ -18,8 +18,10 @@ get_ashm_count_matrix(
 samples will be used by default. Provide a data frame with at least
 sample_id for all samples if you are using non-GAMBL data.}
 
-\item{this_seq_type}{The seq type to return results for. Only used if no
-metadata is provided with these_samples_metadata.}
+\item{this_seq_type}{The one seq type to return results for. Default: the
+seq_type of these_samples_metadata, which must then have only one.
+Samples of other seq types are left out of the matrix (rather than
+shown with zero counts), as their calls aren't retrieved.}
 
 \item{projection}{Which genome build to use for the mutations
 (must match the coordinate system your regions to avoid a nonsense result)}

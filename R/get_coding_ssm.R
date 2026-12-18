@@ -31,6 +31,11 @@
 #' @param tool_name Optionally specify which tool to report variant from. The
 #'      default is slms-3, also supports "publication" to return the exact
 #'      variants as reported in the original papers.
+#' @param these_genes Optional gene symbols (Hugo_Symbol as in the MAF): only
+#'      their mutations are returned, filtered in the database query (see
+#'      [GAMBLR.data::get_ssm_from_db]), so other genes' rows never reach
+#'      memory. Matched exactly (no aliases). Default NULL: all genes. Same
+#'      argument as GAMBLR.results' get_coding_ssm.
 #' @param ... Any additional parameters.
 #'
 #' @return data frame
@@ -59,6 +64,7 @@ get_coding_ssm = function(
     min_read_support = 3,
     include_silent = TRUE,
     verbose = FALSE,
+    these_genes = NULL,
     ...
 ){
 
@@ -81,6 +87,15 @@ get_coding_ssm = function(
     # resolve samples of interest (id_ease retired)
     if(!is.null(these_samples_metadata)){
         metadata = dplyr::filter(these_samples_metadata, seq_type %in% this_seq_type)
+        # the metadata's samples of other seq_types are dropped: say so
+        other = setdiff(unique(these_samples_metadata$seq_type), this_seq_type)
+        if(length(other) > 0){
+            n_dropped = sum(!these_samples_metadata$seq_type %in% this_seq_type)
+            warning(n_dropped, " of ", nrow(these_samples_metadata), " samples in these_samples_metadata ",
+                    "are dropped because their seq_type (", paste(other, collapse = ", "),
+                    ") isn't this_seq_type (\"", paste(this_seq_type, collapse = "\", \""),
+                    "\"); set this_seq_type to include them", call. = FALSE)
+        }
     }else{
         metadata = get_gambl_metadata(seq_type_filter = this_seq_type)
         if(!is.null(these_sample_ids)){
@@ -96,7 +111,8 @@ get_coding_ssm = function(
         tool_name = tool_name,
         coding_only = TRUE,
         include_silent = include_silent,
-        min_read_support = min_read_support
+        min_read_support = min_read_support,
+        these_genes = these_genes
     )
 
     mutated_samples = length(unique(muts$Tumor_Sample_Barcode))
