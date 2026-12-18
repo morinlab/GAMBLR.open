@@ -1,6 +1,6 @@
-=== STARTED AT 2026-07-14 16:21:31 ===
-[TIMING] package load (library): 21.90s
-Found 21 .Rd files
+=== STARTED AT 2026-12-18 10:10:42.666059 ===
+[TIMING] package load (library): 52.52s
+Found 25 .Rd files
 
 --- annotate_hotspots.Rd ---
 
@@ -17,17 +17,17 @@ genomic_data Object
 Genome Build: grch37 
 Showing first 10 rows:
    Hugo_Symbol Entrez_Gene_Id Center NCBI_Build Chromosome HGVSp_Short hot_spot
-1         EZH2              0      .     GRCh37          7     p.Y646S     TRUE
+1         EZH2              0      .     GRCh37          7     p.Y646F     TRUE
 2         EZH2              0      .     GRCh37          7     p.Y646F     TRUE
 3         EZH2              0      .     GRCh37          7     p.Y646F     TRUE
-4         EZH2              0      .     GRCh37          7     p.Y646C     TRUE
-5         EZH2              0      .     GRCh37          7     p.Y646S     TRUE
-6         EZH2              0      .     GRCh37          7     p.Y646S     TRUE
+4         EZH2              0      .     GRCh37          7     p.Y646F     TRUE
+5         EZH2              0      .     GRCh37          7     p.Y646F     TRUE
+6         EZH2              0      .     GRCh37          7     p.Y646F     TRUE
 7         EZH2              0      .     GRCh37          7     p.Y646F     TRUE
 8         EZH2              0      .     GRCh37          7     p.Y646F     TRUE
 9         EZH2              0      .     GRCh37          7     p.Y646F     TRUE
 10        EZH2              0      .     GRCh37          7     p.Y646F     TRUE
-[TIMING] annotate_hotspots.Rd                              3.29s  OK
+[TIMING] annotate_hotspots.Rd                              5.56s  OK
 
 --- assign_cn_to_ssm.Rd ---
 
@@ -43,26 +43,26 @@ Genome Build: grch37
 Showing first 10 rows:
    Hugo_Symbol Entrez_Gene_Id Center NCBI_Build Chromosome Start_Position
 1       HNRNPU              0      .     GRCh37          1      245027102
-2         PCLO              0      .     GRCh37          7       82784068
-3        MYOM2              0      .     GRCh37          8        2063762
-4       CREBBP              0      .     GRCh37         16        3786740
-5        IGLL5              0      .     GRCh37         22       23230399
-6    HIST1H2BC              0      .     GRCh37          6       26123774
+2    HIST1H2BC              0      .     GRCh37          6       26123774
+3         PCLO              0      .     GRCh37          7       82784068
+4        MYOM2              0      .     GRCh37          8        2063762
+5       CREBBP              0      .     GRCh37         16        3786740
+6        IGLL5              0      .     GRCh37         22       23230399
 7        SETD2              0      .     GRCh37          3       47088059
-8         IRF8              0      .     GRCh37         16       85942737
-9       ARID5B              0      .     GRCh37         10       63661999
-10      ARID5B              0      .     GRCh37         10       63810677
+8       ARID5B              0      .     GRCh37         10       63661999
+9       ARID5B              0      .     GRCh37         10       63810677
+10        IRF8              0      .     GRCh37         16       85942737
    End_Position Strand
 1     245027102      +
-2      82784068      +
-3       2063762      +
-4       3786740      +
-5      23230400      +
-6      26123774      +
+2      26123774      +
+3      82784068      +
+4       2063762      +
+5       3786740      +
+6      23230400      +
 7      47088059      +
-8      85942737      +
-9      63661999      +
-10     63810677      +
+8      63661999      +
+9      63810677      +
+10     85942737      +
 
 > cn_list = assign_cn_to_ssm(some_meta, ssm_genomes_grch37)
 
@@ -72,27 +72,27 @@ Genome Build: grch37
 Showing first 10 rows:
    Hugo_Symbol Entrez_Gene_Id Center NCBI_Build Chromosome Start_Position
 1       HNRNPU              0      .     GRCh37          1      245027102
-2         PCLO              0      .     GRCh37          7       82784068
-3        MYOM2              0      .     GRCh37          8        2063762
-4       CREBBP              0      .     GRCh37         16        3786740
-5        IGLL5              0      .     GRCh37         22       23230399
-6    HIST1H2BC              0      .     GRCh37          6       26123774
+2    HIST1H2BC              0      .     GRCh37          6       26123774
+3         PCLO              0      .     GRCh37          7       82784068
+4        MYOM2              0      .     GRCh37          8        2063762
+5       CREBBP              0      .     GRCh37         16        3786740
+6        IGLL5              0      .     GRCh37         22       23230399
 7        SETD2              0      .     GRCh37          3       47088059
-8         IRF8              0      .     GRCh37         16       85942737
-9       ARID5B              0      .     GRCh37         10       63661999
-10      ARID5B              0      .     GRCh37         10       63810677
+8       ARID5B              0      .     GRCh37         10       63661999
+9       ARID5B              0      .     GRCh37         10       63810677
+10        IRF8              0      .     GRCh37         16       85942737
    End_Position Strand log.ratio CN
 1     245027102      + 0.4306932  3
-2      82784068      + 0.0000000  2
-3       2063762      + 0.0000000  2
-4       3786740      + 0.0000000  2
-5      23230400      + 0.0000000  2
-6      26123774      + 0.0000000  2
+2      26123774      + 0.0000000  2
+3      82784068      + 0.0000000  2
+4       2063762      + 0.0000000  2
+5       3786740      + 0.0000000  2
+6      23230400      + 0.0000000  2
 7      47088059      + 0.0000000  2
-8      85942737      + 1.3219281  5
-9      63661999      + 0.5849625  3
-10     63810677      + 0.5849625  3
-[TIMING] assign_cn_to_ssm.Rd                              23.70s  OK
+8      63661999      + 0.5849625  3
+9      63810677      + 0.5849625  3
+10     85942737      + 1.3219281  5
+[TIMING] assign_cn_to_ssm.Rd                              11.21s  OK
 
 --- calc_mutation_frequency_bin_region.Rd ---
 
@@ -116,7 +116,7 @@ Showing first 10 rows:
  9 14-35026T 8_128747760             70
 10 14-35026T 8_128747770             70
 # ℹ 524,390 more rows
-[TIMING] calc_mutation_frequency_bin_region.Rd             3.92s  OK
+[TIMING] calc_mutation_frequency_bin_region.Rd            18.74s  OK
 
 --- calc_mutation_frequency_bin_regions.Rd ---
 
@@ -139,8 +139,8 @@ Showing first 10 rows:
 3      1  28832551  28836339       RCC1-TSS    TSS               <NA>
 4      1  31229012  31232011     LAPTM5-TSS    TSS               <NA>
 5      1 150550814 150552135    MCL1-intron intron               <NA>
-6      2  88904839  88909096 EIF2Ak3-intron intron               <NA>
-7      2  88925456  88927581    EIF2Ak3-TSS    TSS               <NA>
+6      2  88904839  88909096 EIF2AK3-intron intron               <NA>
+7      2  88925456  88927581    EIF2AK3-TSS    TSS               <NA>
 8      2 232572640 232574297       PTMA-TSS    TSS               <NA>
 9      1 157669490 157671299      FCRL3-TSS    TSS               <NA>
 10     1 203274698 203275778    BTG2-intron intron    active_promoter
@@ -149,7 +149,7 @@ Showing first 10 rows:
 +     regions_bed = some_regions)
 
 > dim(mut_count_matrix)
-[1]   620 14408
+[1]   611 14716
 
 > tail(mut_count_matrix[, c(1:10)])
 # A tibble: 6 × 10
@@ -163,7 +163,10 @@ Showing first 10 rows:
 6 Thomas              0           0           0           0           0
 # ℹ 4 more variables: `1_6661882` <int>, `1_6661982` <int>, `1_6662082` <int>,
 #   `1_6662182` <int>
-[TIMING] calc_mutation_frequency_bin_regions.Rd           30.18s  OK
+[TIMING] calc_mutation_frequency_bin_regions.Rd          105.57s  OK
+
+--- check_gene_expression.Rd ---
+[TIMING] check_gene_expression.Rd                          0.00s  OK
 
 --- collate_results.Rd ---
 
@@ -178,7 +181,7 @@ Showing first 10 rows:
 +     these_samples_metadata = get_gambl_metadata(seq_type_filter = "genome") %> .... [TRUNCATED] 
 
 > all_meta_collated = collate_results(join_with_full_metadata = TRUE)
-[TIMING] collate_results.Rd                                1.31s  OK
+[TIMING] collate_results.Rd                                1.01s  OK
 
 --- get_all_coding_ssm.Rd ---
 
@@ -194,7 +197,7 @@ Showing first 10 rows:
 > table(maf_all_seqtype$maf_seq_type)
 
 capture  genome 
-  24676   12240 
+  25154   12533 
 
 > dplyr::group_by(maf_all_seqtype, Hugo_Symbol, Variant_Classification) %>% 
 +     dplyr::count() %>% dplyr::arrange(desc(n))
@@ -212,7 +215,7 @@ Showing first 10 rows:
 8         TP53      Missense_Mutation  445
 9         SGK1      Missense_Mutation  411
 10       MYD88      Missense_Mutation  404
-[TIMING] get_all_coding_ssm.Rd                             4.35s  OK
+[TIMING] get_all_coding_ssm.Rd                             7.29s  OK
 
 --- get_ashm_count_matrix.Rd ---
 
@@ -258,7 +261,7 @@ Showing first 10 rows:
 +     projection .... [TRUNCATED] 
 
 > print(dim(matrix_hg38))
-[1] 2169  127
+[1] 2160  128
 
 > print(head(matrix_hg38[, c(1:8)]))
           chr1-203305570-203306650 chr1-226732862-226740184
@@ -289,7 +292,7 @@ Showing first 10 rows:
 04-24937T                         1                         0
 04-28140T                         0                         0
 04-29264T                         1                         0
-[TIMING] get_ashm_count_matrix.Rd                         19.17s  OK
+[TIMING] get_ashm_count_matrix.Rd                         26.63s  OK
 
 --- get_cn_segments.Rd ---
 
@@ -297,7 +300,12 @@ Showing first 10 rows:
 
 > genome_segments_hg38 = get_cn_segments(these_samples_metadata = genome_metadata, 
 +     projection = "hg38")
-[TIMING] get_cn_segments.Rd                                0.13s  OK
+
+> chapuy = get_gambl_metadata(seq_type_filter = "capture") %>% 
++     dplyr::filter(cohort == "dlbcl_chapuy")
+
+> dlbclass_segments = get_cn_segments(chapuy, pipeline = "dlbclass")
+[TIMING] get_cn_segments.Rd                                0.99s  OK
 
 --- get_cnv_and_ssm_status.Rd ---
 
@@ -333,7 +341,7 @@ BLGSP-71-06-00001-01A-11D   0       0     1   1     1       0
 
 > colSums(genome_cnv_ssm_status)
     MYC MIR17HG   CCND3     ID3   DDX3X SYNCRIP 
-    173      41      68     112     118       7 
+    172      38      68     112     118       7 
 
 > all_path_meta = suppressMessages(get_gambl_metadata())
 
@@ -350,7 +358,7 @@ BLGSP-71-06-00001-01A-11D   0       0     1   1     1       0
 +     all_path_meta, genome_build = "grch37", only_cnv = "MIR1 ..." ... [TRUNCATED] 
 
 > print(dim(all_pathology_status))
-[1] 443   6
+[1] 448   6
 
 > head(all_pathology_status)
           MYC MIR17HG CCND3 ID3 DDX3X SYNCRIP
@@ -363,8 +371,8 @@ BLGSP-71-06-00001-01A-11D   0       0     1   1     1       0
 
 > colSums(all_pathology_status)
     MYC MIR17HG   CCND3     ID3   DDX3X SYNCRIP 
-    150     100      23       5      23      91 
-[TIMING] get_cnv_and_ssm_status.Rd                         6.40s  OK
+    110      60      25       5      25     125 
+[TIMING] get_cnv_and_ssm_status.Rd                        20.09s  OK
 
 --- get_coding_ssm_status.Rd ---
 
@@ -390,21 +398,21 @@ BLGSP-71-06-00001-01A-11D   0       0     1   1     1       0
 > coding_tabulated_df = get_coding_ssm_status(maf_data = get_coding_ssm())
 
 > head(coding_tabulated_df[, c(1:10)])
-                  sample_id TNFRSF14 NOL9 CAMTA1 PIK3CD MTOR SPEN ID3 ARID1A
-1                     Akata        0    0      0      0    0    1   1      0
-2                       BL2        0    0      0      0    0    0   1      0
-3                      BL30        0    0      0      0    0    0   1      1
-4                      BL41        0    0      0      0    0    0   1      1
-5                      BL70        0    0      0      0    0    0   1      0
-6 BLGSP-71-06-00001-01A-11D        0    0      0      0    0    0   1      1
-  ZC3H12A
-1       0
-2       0
-3       0
-4       0
-5       0
-6       0
-[TIMING] get_coding_ssm_status.Rd                          5.11s  OK
+                  sample_id TNFRSF14 NOL9 KLHL21 CAMTA1 PIK3CD MTOR SPEN ID3
+1                     Akata        0    0      0      0      0    0    1   1
+2                       BL2        0    0      0      0      0    0    0   1
+3                      BL30        0    0      0      0      0    0    0   1
+4                      BL41        0    0      0      0      0    0    0   1
+5                      BL70        0    0      0      0      0    0    0   1
+6 BLGSP-71-06-00001-01A-11D        0    0      0      0      0    0    0   1
+  ARID1A
+1      0
+2      0
+3      1
+4      1
+5      0
+6      1
+[TIMING] get_coding_ssm_status.Rd                          8.65s  OK
 
 --- get_coding_ssm.Rd ---
 
@@ -413,7 +421,7 @@ BLGSP-71-06-00001-01A-11D   0       0     1   1     1       0
 
 > ssm_genomes_hg38 = get_coding_ssm(projection = "hg38", 
 +     this_seq_type = "genome")
-[TIMING] get_coding_ssm.Rd                                 4.02s  OK
+[TIMING] get_coding_ssm.Rd                                 6.93s  OK
 
 --- get_gambl_metadata.Rd ---
 
@@ -440,7 +448,15 @@ BLGSP-71-06-00001-01A-11D   0       0     1   1     1       0
  9 DLBCL_LSARP_Trios  genome     147
 10 DLBCL_Marra        genome      77
 # ℹ 11 more rows
-[TIMING] get_gambl_metadata.Rd                             0.87s  OK
+[TIMING] get_gambl_metadata.Rd                             0.88s  OK
+
+--- get_gambl_outcomes.Rd ---
+
+> outcomes <- get_gambl_outcomes()
+[TIMING] get_gambl_outcomes.Rd                             0.00s  ERROR: could not find function "get_gambl_outcomes"
+
+--- get_gene_expression.Rd ---
+[TIMING] get_gene_expression.Rd                            0.00s  OK
 
 --- get_manta_sv.Rd ---
 
@@ -591,7 +607,7 @@ Showing first 10 rows:
 
 BCL6  DMD  IGH  IGK  IGL LRMP PAX5 
    1    2  247    3    2    1    4 
-[TIMING] get_manta_sv.Rd                                   1.77s  OK
+[TIMING] get_manta_sv.Rd                                   2.98s  OK
 
 --- get_sample_cn_segments.Rd ---
 
@@ -600,12 +616,48 @@ BCL6  DMD  IGH  IGK  IGL LRMP PAX5
 > dohh2_segs = get_sample_cn_segments(these_sample_ids = "DOHH-2", 
 +     projection = "hg38", streamlined = TRUE)
 
-> cell_line_meta = GAMBLR.data::sample_data$meta %>% 
-+     dplyr::filter(cohort == "DLBCL_cell_lines")
+> cell_line_meta = get_gambl_metadata() %>% dplyr::filter(cohort == 
++     "DLBCL_cell_lines")
 
 > dlbcl_segs = get_sample_cn_segments(these_samples_metadata = cell_line_meta, 
 +     streamlined = TRUE)
-[TIMING] get_sample_cn_segments.Rd                         0.15s  OK
+[TIMING] get_sample_cn_segments.Rd                         0.88s  OK
+
+--- get_ssm_by_genes.Rd ---
+
+> meta = get_gambl_metadata() %>% dplyr::filter(pathology == 
++     "DLBCL", seq_type == "genome") %>% head(40)
+
+> genes_maf = get_ssm_by_genes(c("BCL2", "PIM1", "EZH2"), 
++     these_samples_metadata = meta)
+
+> dplyr::count(genes_maf, Hugo_Symbol, Variant_Classification)
+genomic_data Object
+Genome Build: grch37 
+Showing first 10 rows:
+   Hugo_Symbol Variant_Classification   n
+1         BCL2                  3'UTR   1
+2         BCL2                5'Flank  28
+3         BCL2                  5'UTR  70
+4         BCL2                 Intron 124
+5         BCL2      Missense_Mutation   3
+6         BCL2                 Silent   7
+7         BCL2          Splice_Region   1
+8         EZH2                3'Flank   1
+9         EZH2                 Intron   9
+10        EZH2      Missense_Mutation   8
+
+> synon = GAMBLR.utils::subset_ssm_by_tss(genes_maf, 
++     genes = c("BCL2", "PIM1"))
+
+> dplyr::count(synon, tss_gene)
+genomic_data Object
+Genome Build: grch37 
+Showing first 10 rows:
+  tss_gene   n
+1     BCL2 154
+2     PIM1  18
+[TIMING] get_ssm_by_genes.Rd                               2.10s  OK
 
 --- get_ssm_by_patients.Rd ---
 
@@ -627,7 +679,7 @@ Showing first 10 rows:
 4      00-14595_tumorD 679
 5      00-15201_tumorA 208
 6      00-15201_tumorB 142
-[TIMING] get_ssm_by_patients.Rd                            4.69s  OK
+[TIMING] get_ssm_by_patients.Rd                            8.93s  OK
 
 --- get_ssm_by_region.Rd ---
 
@@ -635,7 +687,7 @@ Showing first 10 rows:
 
 > my_mutations = get_ssm_by_region(chromosome = "8", 
 +     qstart = 128723128, qend = 128774067)
-[TIMING] get_ssm_by_region.Rd                              3.89s  OK
+[TIMING] get_ssm_by_region.Rd                              1.69s  OK
 
 --- get_ssm_by_regions.Rd ---
 
@@ -648,14 +700,14 @@ Showing first 10 rows:
 > ashm_maf = get_ssm_by_regions(regions_bed = regions_bed, 
 +     these_samples_metadata = my_meta, streamlined = FALSE)
 
-> one_region_maf = get_ssm_by_regions(regions_list = "2:136875000-136875097", 
-+     streamlined = FALSE, projection = "grch37", these_samples_metadat .... [TRUNCATED] 
-[TIMING] get_ssm_by_regions.Rd                            10.79s  OK
+> one_region_maf = get_ssm_by_regions(regions_list = "chr2:136875000-136875097", 
++     streamlined = FALSE, projection = "grch37", these_samples_meta .... [TRUNCATED] 
+[TIMING] get_ssm_by_regions.Rd                            17.21s  OK
 
 --- get_ssm_by_sample.Rd ---
 
 > maf = get_ssm_by_sample(this_sample_id = "DOHH-2")
-[TIMING] get_ssm_by_sample.Rd                              2.10s  OK
+[TIMING] get_ssm_by_sample.Rd                              0.88s  OK
 
 --- get_ssm_by_samples.Rd ---
 
@@ -675,5 +727,5 @@ Showing first 10 rows:
 3              OCI-Ly3 31532
 4            SU-DHL-10 26855
 5             SU-DHL-4 32824
-[TIMING] get_ssm_by_samples.Rd                             4.15s  OK
-=== COMPLETED AT 2026-07-14 16:24:04 ===
+[TIMING] get_ssm_by_samples.Rd                             3.58s  OK
+=== COMPLETED AT 2026-12-18 10:15:47.836418 ===
