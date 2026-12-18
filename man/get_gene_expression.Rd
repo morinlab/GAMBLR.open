@@ -69,7 +69,7 @@ Returns DESeq2 variance-stabilised expression values. Values are
 fetched from the GAMBLR.data expression source one gene at a time the first
 time a gene is requested, then served from a local cache (see
 \code{\link[GAMBLR.data:get_expression_values]{GAMBLR.data::get_expression_values()}} for where the data come from, and
-\code{\link[GAMBLR.data:purge_expression_cache]{GAMBLR.data::purge_expression_cache()}} to clear the cache). The first
+\code{\link[GAMBLR.data:get_expression_values]{GAMBLR.data::purge_expression_cache()}} to clear the cache). The first
 request for a gene is slower; later ones are fast.
 
 The function has the same name and main arguments as

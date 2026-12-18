@@ -13,6 +13,7 @@ get_coding_ssm(
   min_read_support = 3,
   include_silent = TRUE,
   verbose = FALSE,
+  these_genes = NULL,
   ...
 )
 }
@@ -43,6 +44,12 @@ mutations into coding mutations. Default is TRUE.}
 \item{verbose}{Set to FALSE to minimize the output to console. Default is
 TRUE. This parameter also dictates the verbosity of any helper function
 internally called inside the main function.}
+
+\item{these_genes}{Optional gene symbols (Hugo_Symbol as in the MAF): only
+their mutations are returned, filtered in the database query (see
+\link[GAMBLR.data:get_ssm_from_db]{GAMBLR.data::get_ssm_from_db}), so other genes' rows never reach
+memory. Matched exactly (no aliases). Default NULL: all genes. Same
+argument as GAMBLR.results' get_coding_ssm.}
 
 \item{...}{Any additional parameters.}
 }

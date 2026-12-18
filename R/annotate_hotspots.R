@@ -24,8 +24,12 @@
 #'                    dplyr::arrange(Hugo_Symbol)
 #'
 #' hot_ssms = annotate_hotspots(all_coding_ssm)
+#'
+#' # Tally the annotated variants rather than printing the first rows: the
+#' # mutations come back in whatever order the query produced, so a head() of
+#' # them is not stable across backends and says nothing about the annotation.
 #' hot_ssms %>% dplyr::filter(!is.na(hot_spot)) %>%
-#'       dplyr::select(1:5,37,hot_spot)
+#'       dplyr::count(Hugo_Symbol, HGVSp_Short, sort = TRUE)
 #'
 annotate_hotspots = function(
   mutation_maf,
