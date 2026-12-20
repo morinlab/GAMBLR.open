@@ -9,7 +9,11 @@
 #' @param regions_bed A data frame in BED format (a bed_data object or a plain data frame, with columns chrom, start and end, or those as its first three columns) with the coordinates you want to retrieve (recommended).
 #' This parameter can also accept an additional column with region names that will be added to the return if `use_name_column = TRUE`
 #' @param maf_data Use an already loaded MAF object of class "genomic_data" or "maf_data".
-#' @param this_seq_type The this_seq_type you want back, default is genome. This will be ignored when `maf_data` is provided.
+#' @param this_seq_type The seq_type you want back (one per call), default is genome. Samples of other seq_types in
+#' `these_samples_metadata` are dropped, with a message when the default was used. This is deliberate: exomes cover
+#' non-coding sequence only partly, so genome and exome calls for a region are combined only on purpose (call once per
+#' seq_type and bind the results). Note that GAMBLR.results' `get_ssm_by_regions()` differs: it takes the seq_types from
+#' `these_samples_metadata` and returns genome and exome calls together. Ignored when `maf_data` is provided.
 #' @param streamlined If set to TRUE (default) only 3 columns will be kept in the returned data frame (start, sample_id and region_name).
 #' @param projection Obtain variants projected to this reference (one of grch37 or hg38), default is grch37.
 #' @param use_name_column If your bed-format data frame has a name column (must be named "name") these can be used to name your regions.
@@ -197,7 +201,7 @@ get_ssm_by_regions <- function(these_samples_metadata,
 
     # Resolve samples of interest (id_ease retired)
     if(!missing(these_samples_metadata) && !is.null(these_samples_metadata)){
-      metadata = dplyr::filter(these_samples_metadata, seq_type %in% this_seq_type)
+      metadata = .keep_seq_type(these_samples_metadata, this_seq_type, defaulted = missing(this_seq_type))
     }else{
       metadata = get_gambl_metadata(seq_type_filter = this_seq_type)
     }

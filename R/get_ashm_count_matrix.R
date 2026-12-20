@@ -9,8 +9,10 @@
 #' @param these_samples_metadata This is used to complete your matrix. All GAMBL
 #'      samples will be used by default. Provide a data frame with at least
 #'      sample_id for all samples if you are using non-GAMBL data.
-#' @param this_seq_type The seq type to return results for. Only used if no
-#'      metadata is provided with these_samples_metadata.
+#' @param this_seq_type The one seq type to return results for. Default: the
+#'      seq_type of these_samples_metadata, which must then have only one.
+#'      Samples of other seq types are left out of the matrix (rather than
+#'      shown with zero counts), as their calls aren't retrieved.
 #' @param projection Which genome build to use for the mutations 
 #' (must match the coordinate system your regions to avoid a nonsense result)
 #'
@@ -66,7 +68,12 @@ get_ashm_count_matrix = function(
     this_seq_type <- these_samples_metadata %>%
       pull(seq_type) %>%
       unique()
+    if (length(this_seq_type) != 1) {
+      stop("these_samples_metadata has more than one seq_type (", paste(this_seq_type, collapse = ", "),
+           "); choose one with this_seq_type")
+    }
   }
+  if (length(this_seq_type) != 1) stop("this_seq_type must be a single seq_type")
 
   if (missing(regions_bed)){
     message(
@@ -95,6 +102,14 @@ get_ashm_count_matrix = function(
     all_meta <- get_gambl_metadata(seq_type_filter=this_seq_type) %>%
       dplyr::select(sample_id)
   }else {
+        # only the samples whose calls are retrieved: others would show as zero counts, i.e. as unmutated
+        if ("seq_type" %in% colnames(these_samples_metadata)) {
+          n_other <- sum(these_samples_metadata$seq_type != this_seq_type)
+          if (n_other > 0) {
+            message(n_other, " samples of other seq_types left out (this matrix is for ", this_seq_type, ")")
+          }
+          these_samples_metadata <- dplyr::filter(these_samples_metadata, seq_type == this_seq_type)
+        }
         all_meta <- these_samples_metadata %>%
             dplyr::select(sample_id)
   }
@@ -103,6 +118,7 @@ get_ashm_count_matrix = function(
       regions_bed = regions_bed,
       streamlined = TRUE,
       these_samples_metadata = these_samples_metadata,
+      this_seq_type = this_seq_type,
       use_name_column = TRUE,
       projection = projection
     )
